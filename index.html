@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ Circuit — Interactive C++ Racing Game</title>
+  <meta name="description" content="Race a car around progressively harder circuits by answering C++ programming questions. Earn 10 points per correct answer to complete each 100-point lap." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">C++</div>
+        <div>
+          <h1 class="brand-title">C++ Circuit</h1>
+          <p class="brand-sub">10 pts per correct answer · 100 pts completes the lap</p>
+        </div>
+      </div>
+      <div class="controls-row">
+        <nav id="levelStrip" class="level-strip" aria-label="Difficulty levels"></nav>
+        <button id="penaltyBtn" class="pill-btn" type="button" title="Toggle wrong-answer penalty between 0 pts and -10 pts">Miss: 0 pts</button>
+        <button id="soundBtn" class="pill-btn" type="button">Sound: On</button>
+        <button id="restartBtn" class="pill-btn" type="button">Restart Lap</button>
+      </div>
+    </header>
+
+    <main class="race-grid">
+      <section class="panel" aria-label="Race track and telemetry">
+        <div class="track-header">
+          <div class="track-meta">
+            <span id="difficultyTag" class="difficulty-tag">L1 · Easy</span>
+            <div>
+              <h2 id="trackName" class="track-name">Rookie Oval</h2>
+              <div id="trackSubtitle" class="track-subtitle">C++ Basics, Types, I/O &amp; Operators</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="trackCanvas" aria-label="Animated race circuit showing car progress"></canvas>
+        </div>
+
+        <div class="telemetry-bar">
+          <div>
+            <div class="lap-progress-head">
+              <span>Lap Progress</span>
+              <span id="lapPointsLabel" class="lap-points">0 / 100 pts</span>
+            </div>
+            <div id="segmentsBar" class="segments-bar" style="margin-top: 6px;"></div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-label">Speed</div>
+              <div id="statSpeed" class="stat-value">0 km/h</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Streak</div>
+              <div id="statStreak" class="stat-value">0x</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Accuracy</div>
+              <div id="statAccuracy" class="stat-value">100%</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Lap Time</div>
+              <div id="statTimer" class="stat-value">0:00</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="C++ programming question">
+        <div class="question-body">
+          <div class="q-meta">
+            <span id="qType" class="q-type">Code Completion</span>
+            <span id="qCounter">Question #1</span>
+          </div>
+
+          <p id="qPrompt" class="q-prompt"></p>
+          <pre class="code-block"><code id="qCode"></code></pre>
+
+          <div id="optionsList" class="options-list" role="group" aria-label="Answer choices"></div>
+
+          <div id="feedbackBox" class="feedback-box hidden" aria-live="polite">
+            <div id="feedbackTitle" class="feedback-title"></div>
+            <p id="feedbackExpl" class="feedback-expl"></p>
+            <div class="action-row">
+              <span class="kbd-hint">Keys: 1–4 or A–D · Enter for next</span>
+              <button id="nextBtn" class="primary-btn" type="button">Next Question →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="lapOverlay" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div>
+        <div id="modalKicker" class="modal-kicker">Lap Complete</div>
+        <h2 id="modalTitle" class="modal-title">Rookie Oval Cleared!</h2>
+        <p id="modalDesc" class="modal-desc"></p>
+      </div>
+      <div id="modalStats" class="modal-stats"></div>
+      <div class="modal-actions">
+        <button id="modalReplayBtn" class="pill-btn" type="button">Replay Lap</button>
+        <button id="modalNextBtn" class="primary-btn" type="button">Next Level →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
